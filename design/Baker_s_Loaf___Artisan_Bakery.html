@@ -1,0 +1,562 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Baker&#39;s Loaf — Artisan Sourdough Bakery</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="9895fdc051020e37===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-cream': '#FAF6F0',
+        'soft-oat': '#F1EBE1',
+        'hairline-border': '#E4DACB',
+        'deep-espresso': '#2A1F1A',
+        'warm-taupe': '#5E524B',
+        'baked-terracotta': '#A4643B',
+        'terracotta-hover': '#8B4F28',
+        'pure-white': '#FFFFFF',
+        'primary': '#A4643B',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#FFEDE5',
+        'on-primary-container': '#522300',
+        'surface': '#FAF6F0',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F4F0EA',
+        'surface-container': '#F1EBE1',
+        'surface-container-high': '#E6E2DC',
+        'on-surface': '#2A1F1A',
+        'on-surface-variant': '#5E524B',
+        'outline': '#5E524B',
+        'outline-variant': '#E4DACB',
+        'inverse-surface': '#2A1F1A',
+        'inverse-on-surface': '#FAF6F0',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '96px',
+        'page-margin': '48px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '70px', letterSpacing: '-1px', fontWeight: '500' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'headline-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'headline-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-md': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-sm': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '1.2px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '1.5px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '1.6px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+        'surface-enter': '300ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col bg-surface text-on-surface">
+
+    <!-- 1. Minimal Top Navigation Bar -->
+    <header class="w-full border-b border-outline-variant bg-surface">
+      <div class="max-w-7xl mx-auto px-6 lg:px-page-margin py-5 flex items-center justify-between gap-6">
+        <!-- Left: Minimal wheat/loaf line-icon + BAKER'S LOAF wordmark -->
+        <a href="#" class="inline-flex items-center gap-3 text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">
+          <svg width="26" height="26" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="text-primary shrink-0">
+            <path d="M5 18C5 12.4772 9.47715 8 15 8H19C21.7614 8 24 10.2386 24 13V18C24 19.6569 22.6569 21 21 21H8C6.34315 21 5 19.6569 5 18Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+            <path d="M11 11.5L13 15.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+            <path d="M15.5 11.5L17.5 15.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+            <path d="M20 12L21.5 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+          </svg>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase tracking-widest text-on-surface">BAKER&#39;S LOAF</span>
+        </a>
+
+        <!-- Center: Clean text links -->
+        <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-8">
+          <a href="#menu" data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-widest text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change">OUR BREADS</a>
+          <a href="#menu" data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-widest text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change">PASTRIES</a>
+          <a href="#story" data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-widest text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change">OUR STORY</a>
+          <a href="#custom-orders" data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-widest text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change">CUSTOM ORDERS</a>
+          <a href="#visit" data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-widest text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change">VISIT US</a>
+        </nav>
+
+        <!-- Right: Solid terracotta pill button + minimal bag icon -->
+        <div class="flex items-center gap-3">
+          <a href="#menu" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center rounded-full bg-primary text-on-primary px-5 py-2.5 font-label text-label-md uppercase tracking-wider transition-colors duration-state-change ease-state-change hover:bg-terracotta-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+            <span data-design-text-token="label-md">PRE-ORDER FOR PICKUP</span>
+          </a>
+
+          <button id="bag-button" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open pickup bag" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full border border-outline-variant bg-surface text-on-surface transition-colors duration-state-change ease-state-change hover:bg-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">shopping_bag</span>
+            <span id="bag-count" data-design-text-token="label-sm" class="hidden absolute -top-1 -right-1 w-5 h-5 rounded-full bg-primary text-on-primary font-label text-label-sm flex items-center justify-center tabular-nums">0</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- 2. Split Hero Section -->
+      <section id="story" class="w-full border-b border-outline-variant">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12">
+          <!-- Left column (cream background) -->
+          <div class="lg:col-span-6 px-6 lg:px-page-margin py-12 lg:py-16 flex flex-col justify-between gap-10">
+            <div class="flex flex-col items-start gap-6">
+              <!-- Subtle pill badge -->
+              <span data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-2 rounded-full bg-surface-container border border-outline-variant px-4 py-1.5 text-on-surface-variant">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest">ARTISAN BAKERY · EST. 2024</span>
+              </span>
+
+              <!-- Large calm serif headline -->
+              <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-headline text-display-lg-mobile lg:text-display-lg text-on-surface text-balance">Slow-fermented breads, baked before dawn.</h1>
+
+              <!-- 2-line descriptive subtext -->
+              <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">Stone-milled regional grains, wild sourdough levain, and patient thirty-six-hour cold fermentation—shaped by hand for a blistered crust and tender crumb.</p>
+
+              <!-- Two rounded pill buttons -->
+              <div class="flex flex-wrap items-center gap-4 pt-1">
+                <a href="#menu" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center rounded-full bg-primary text-on-primary px-6 py-3 font-label text-label-lg uppercase tracking-wider transition-colors duration-state-change ease-state-change hover:bg-terracotta-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                  <span data-design-text-token="label-lg">EXPLORE TODAY&#39;S BAKE</span>
+                </a>
+
+                <a href="#custom-orders" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center rounded-full bg-transparent text-on-surface border border-outline-variant px-6 py-3 font-label text-label-lg uppercase tracking-wider transition-colors duration-state-change ease-state-change hover:bg-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                  <span data-design-text-token="label-lg">PRE-ORDER FOR PICKUP</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Rounded horizontal close-up photo of golden artisan sourdough loaves -->
+            <div class="w-full rounded-xl overflow-hidden border border-outline-variant bg-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDI_kEic9Kb1qTdvpZefVoiShaWTd7gVEu8N2XaR9zvt3wZ0AXtrYWd3ngYcEe16vYWT907iezbjNITYJpnyhl4Jwl5pcEk95c6IXhRM1-VOaWCeO_9VVIfx2JMP75tE_gSFkvw9VxImwyF6D85tLO_bsxnfQxwIHcNAQA-egWQS9-JUroywSguj7gTgzDH8gaMHbFfwDB_pw6azyjrMNrbW4pz0KThnLHwlDcqzRbwj-ma7x4ik5cStjPCTwgrcA" alt="Two golden artisan sourdough loaves resting on warm natural linen in morning sunlight" class="w-full h-56 lg:h-64 object-cover" data-stitch-original-src="291513bee388c475===../../images/hero_sourdough_loaves.jpg">
+            </div>
+          </div>
+
+          <!-- Right column: Tall edge-to-edge editorial photograph -->
+          <div class="lg:col-span-6 relative min-h-[480px] lg:min-h-[760px] border-t lg:border-t-0 lg:border-l border-outline-variant bg-surface-container overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCHrk_8EUrYmH0jRxxBVmLL3CmQyiSNthWNyzz3F42oR0t7qNmfF9hIfZvWZUInez1rBfBxCTxDIrrydDDpNpNmoY1RNs9AUi5gtm0Ktza6scIWXKIRvPngGZ-73AAkvrZWJj_0uHV7RYUj_oMqzaMWz8zUN3USAUkxDs7SPyITan5OXOMq0G35V9OeMPo_YDlCwOxa7RydfU3wDtxnXdHCh7WtWDv1ZMZv2huyAUP_YEGhNexxfskQTf2S2QVyDA" alt="White textured buttercream cake with dried botanicals on a ceramic pedestal alongside a flaky chocolate croissant in morning light" class="w-full h-full object-cover" data-stitch-original-src="0e5d68850149606b===../../images/hero_buttercream_cake.jpg">
+            <div class="absolute top-6 right-6">
+              <span data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-2 rounded-full bg-surface-container-lowest border border-outline-variant px-4 py-2 text-on-surface">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest">BAKED FRESH DAILY · 100% SOURDOUGH</span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. "FRESH FROM THE OVEN" Menu Grid -->
+      <section id="menu" class="w-full py-16 lg:py-section border-b border-outline-variant">
+        <div class="max-w-7xl mx-auto px-6 lg:px-page-margin flex flex-col gap-10">
+          <!-- Section header + category filter pills -->
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+            <div class="flex flex-col gap-2">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-on-surface-variant">TODAY&#39;S MENU</span>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">FRESH FROM THE OVEN</h2>
+            </div>
+
+            <div id="category-filters" role="tablist" aria-label="Bake categories" class="flex flex-wrap items-center gap-2.5">
+              <button type="button" role="tab" aria-selected="true" data-category="all" data-component-id="chip-filter-active" data-component-type="chip" data-component-variant="filter" class="filter-pill inline-flex items-center justify-center rounded-full bg-primary text-on-primary px-5 py-2 font-label text-label-md uppercase tracking-wider transition-colors duration-state-change ease-state-change hover:bg-terracotta-hover">
+                <span data-design-text-token="label-md">ALL BAKES</span>
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-category="loaves" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="filter-pill inline-flex items-center justify-center rounded-full bg-transparent text-on-surface border border-outline-variant px-5 py-2 font-label text-label-md uppercase tracking-wider transition-colors duration-state-change ease-state-change hover:bg-surface-container">
+                <span data-design-text-token="label-md">SOURDOUGH &amp; LOAVES</span>
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-category="viennoiserie" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="filter-pill inline-flex items-center justify-center rounded-full bg-transparent text-on-surface border border-outline-variant px-5 py-2 font-label text-label-md uppercase tracking-wider transition-colors duration-state-change ease-state-change hover:bg-surface-container">
+                <span data-design-text-token="label-md">VIENNOISERIE</span>
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-category="cakes" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="filter-pill inline-flex items-center justify-center rounded-full bg-transparent text-on-surface border border-outline-variant px-5 py-2 font-label text-label-md uppercase tracking-wider transition-colors duration-state-change ease-state-change hover:bg-surface-container">
+                <span data-design-text-token="label-md">CAKES &amp; TARTS</span>
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-category="cookies" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="filter-pill inline-flex items-center justify-center rounded-full bg-transparent text-on-surface border border-outline-variant px-5 py-2 font-label text-label-md uppercase tracking-wider transition-colors duration-state-change ease-state-change hover:bg-surface-container">
+                <span data-design-text-token="label-md">COOKIES &amp; TREATS</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 4-column card grid -->
+          <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+
+            <!-- Card 1 -->
+            <article data-category="loaves" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="menu-card rounded-md bg-surface-container-lowest border border-outline-variant p-4 flex flex-col justify-between gap-4 h-full">
+              <div class="flex flex-col gap-3.5">
+                <div class="aspect-square w-full rounded-DEFAULT bg-surface-container overflow-hidden">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBXR3_hPgoKWOMlXNKHPILhIfUGtyemgxnf8vMJ4XQ2VlRN9bWPlgTirie3Fp0Z_7NZb4i4DRehs8R5EasLqXcS86cY8slBVkZukf_SjBQT7HZ4nQUa90GujaPtA69Ltx7OGM9iqA574ga5aeIqMfWsnsEwB7YxspzPgDOOZlVSrApn7tr6iFM7oyIlrQ1_U6DkGqmZS67vilqH2Fo2XN10Ta6wrf0VN2T6rstBsa19Um7pRRNgkEXRiyyMxQ" alt="Artisan Sourdough Loaf" class="w-full h-full object-cover" data-stitch-original-src="ac3e652806967118===../../images/menu_sourdough_loaf.jpg">
+                </div>
+                <header class="flex items-baseline justify-between gap-2">
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface text-balance">Artisan Sourdough Loaf</h3>
+                  <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">$9.50</p>
+                </header>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">36-hour fermented country boule, crisp blistered crust.</p>
+              </div>
+              <footer class="pt-1">
+                <button type="button" class="preorder-btn w-full rounded-full border border-outline-variant bg-surface text-on-surface py-2.5 px-4 font-label text-label-md uppercase tracking-wider transition-colors duration-state-change ease-state-change hover:bg-surface-container">
+                  <span data-design-text-token="label-md">PRE-ORDER</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Card 2 -->
+            <article data-category="viennoiserie" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="menu-card rounded-md bg-surface-container-lowest border border-outline-variant p-4 flex flex-col justify-between gap-4 h-full">
+              <div class="flex flex-col gap-3.5">
+                <div class="aspect-square w-full rounded-DEFAULT bg-surface-container overflow-hidden">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBEHgQ81m6ECAgufeThZCQq-y_9IQRoJt3fZPb49RiedzWqBp8vO0x7ys3-bU44bnr3KKmDCsSwbrd-1RgsdjU52Yb-K93IPSz6Is6wjv9TWd3X4tHxYM7tqtKi1_xL-eIxblgNobH98srzXT7g90lBEjbaFxciyFo00bsGcw7-5cbzFOyADOi01KWlFdQb3nYMw9Z8Kpw33SLuTtGoMA-GCz-e73DwalM61-NTDtL_89NadjoOghIyWlIvY-9K" alt="Almond Croissant" class="w-full h-full object-cover" data-stitch-original-src="2dc13b36363cd7c9===../../images/menu_almond_croissant.jpg">
+                </div>
+                <header class="flex items-baseline justify-between gap-2">
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface text-balance">Almond Croissant</h3>
+                  <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">$5.75</p>
+                </header>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Twice-baked cultured butter pastry with almond frangipane.</p>
+              </div>
+              <footer class="pt-1">
+                <button type="button" class="preorder-btn w-full rounded-full border border-outline-variant bg-surface text-on-surface py-2.5 px-4 font-label text-label-md uppercase tracking-wider transition-colors duration-state-change ease-state-change hover:bg-surface-container">
+                  <span data-design-text-token="label-md">PRE-ORDER</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Card 3 -->
+            <article data-category="loaves" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="menu-card rounded-md bg-surface-container-lowest border border-outline-variant p-4 flex flex-col justify-between gap-4 h-full">
+              <div class="flex flex-col gap-3.5">
+                <div class="aspect-square w-full rounded-DEFAULT bg-surface-container overflow-hidden">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrA8EheVNfpOs-hvs456BnC_1uoUQK09kVZD71de1wHbdOFCSk9hy6L9SNay9lKdmM7i-5oU6OXeuVUferMIfVo-Pg22WxYWntmK_ZsgshkeVhLiuBdb28_24tFO187LF6XZT6KCUTRZ7YHs-a2TmEn8DQxUXiFN_eoUKojsXQvmI974MX5__S4ped9hGwS0sJLi6h-gxvU09Lp5NBc4-PnwsPb1gJSZ2diEQ_xkdC9aScBITkGr6eQzWSn5qQQ" alt="Olive &amp; Rosemary Focaccia" class="w-full h-full object-cover" data-stitch-original-src="f618e636471af724===../../images/menu_olive_focaccia.jpg">
+                </div>
+                <header class="flex items-baseline justify-between gap-2">
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface text-balance">Olive &amp; Rosemary Focaccia</h3>
+                  <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">$11.00</p>
+                </header>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Cold-pressed olive oil, Castelvetrano olives, flaky sea salt.</p>
+              </div>
+              <footer class="pt-1">
+                <button type="button" class="preorder-btn w-full rounded-full border border-outline-variant bg-surface text-on-surface py-2.5 px-4 font-label text-label-md uppercase tracking-wider transition-colors duration-state-change ease-state-change hover:bg-surface-container">
+                  <span data-design-text-token="label-md">PRE-ORDER</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Card 4 -->
+            <article data-category="viennoiserie" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="menu-card rounded-md bg-surface-container-lowest border border-outline-variant p-4 flex flex-col justify-between gap-4 h-full">
+              <div class="flex flex-col gap-3.5">
+                <div class="aspect-square w-full rounded-DEFAULT bg-surface-container overflow-hidden">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrAj2D0y4Io10NLkmS9WPM5fwm3Z8dAakwz23GHJDB59LDrz5X8MIJFJiFAnUmKX06LWMYEqLpEMKuVg1DTJRDC-kCdaqlpE917gyWl8aBoybVFvAv4MMtoS4uMPy-HE-LF3ShURz7EcsLCUGcGkVbQFDP3xMdDx21DcuNPamcFIbHAJCMMkKtkf3QE6ogJ_YtHMtxU0MATznl9B_CafPUSnhCqqmq3smZ8R3b_Y-lN0VM7Jk88DQYQ9IHT_" alt="Pistachio Cardamom Bun" class="w-full h-full object-cover" data-stitch-original-src="feba24e7c52fa9ea===../../images/menu_pistachio_bun.jpg">
+                </div>
+                <header class="flex items-baseline justify-between gap-2">
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface text-balance">Pistachio Cardamom Bun</h3>
+                  <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">$5.50</p>
+                </header>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Braided brioche dough with freshly ground green cardamom.</p>
+              </div>
+              <footer class="pt-1">
+                <button type="button" class="preorder-btn w-full rounded-full border border-outline-variant bg-surface text-on-surface py-2.5 px-4 font-label text-label-md uppercase tracking-wider transition-colors duration-state-change ease-state-change hover:bg-surface-container">
+                  <span data-design-text-token="label-md">PRE-ORDER</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Card 5 -->
+            <article data-category="loaves" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="menu-card rounded-md bg-surface-container-lowest border border-outline-variant p-4 flex flex-col justify-between gap-4 h-full">
+              <div class="flex flex-col gap-3.5">
+                <div class="aspect-square w-full rounded-DEFAULT bg-surface-container overflow-hidden">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCgcftC39YAhmFMHYXSTGcKCEbgHxnWyEuulbifiC56JkawokgNEjjl8u3EmBLl1MUrbu7Tdc9A-6-L3LYH4dDBE9MeJ0ZD5u5jIt8D7wPchCGvwrOaQ4CV73xyxW6k9bNU8sXxmHJW9rKOsETcE6zbePGcaxnU0d4Y1BnHLl4RId3I88ll8C2R0JQUYTU3NBoKPwF39SyoetxicgykqxoZh31jSwLbZm0a1T9aYCq0bVEMDzdbTHODWg" alt="Country Seeded Rye" class="w-full h-full object-cover" data-stitch-original-src="0e6325f28252d57c===../../images/menu_country_rye.jpg">
+                </div>
+                <header class="flex items-baseline justify-between gap-2">
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface text-balance">Country Seeded Rye</h3>
+                  <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">$10.50</p>
+                </header>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Whole grain dark rye crusted with toasted sesame and flax.</p>
+              </div>
+              <footer class="pt-1">
+                <button type="button" class="preorder-btn w-full rounded-full border border-outline-variant bg-surface text-on-surface py-2.5 px-4 font-label text-label-md uppercase tracking-wider transition-colors duration-state-change ease-state-change hover:bg-surface-container">
+                  <span data-design-text-token="label-md">PRE-ORDER</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Card 6 -->
+            <article data-category="viennoiserie" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="menu-card rounded-md bg-surface-container-lowest border border-outline-variant p-4 flex flex-col justify-between gap-4 h-full">
+              <div class="flex flex-col gap-3.5">
+                <div class="aspect-square w-full rounded-DEFAULT bg-surface-container overflow-hidden">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrAQ9h1QTn4rQdb4Hc8DhOcPJFouo_ijVDsnWguMTSwkXfpItat8Y3F6grlXF7OOONhyq4emYf8-8pbmowe9zw5IIlufsERxFwVprXtYEzdh7C2p_ZmTRpX4_7dU4cE7a4K4IkMieNj4NhJvzjgzkHneRpOe1XUjzM5CINKhl31X2sy_GKkXeIl_owPdgbNh9Sic-gNbzoaXLvWQV2uP7WBdEZoCl13uqLT8vKagRnoRFDLYwAlF-hUGcw" alt="Honey Fig Danish" class="w-full h-full object-cover" data-stitch-original-src="6e637bcfc2cad4ae===../../images/menu_fig_danish.jpg">
+                </div>
+                <header class="flex items-baseline justify-between gap-2">
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface text-balance">Honey Fig Danish</h3>
+                  <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">$6.25</p>
+                </header>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Laminated pastry layered with whipped mascarpone and figs.</p>
+              </div>
+              <footer class="pt-1">
+                <button type="button" class="preorder-btn w-full rounded-full border border-outline-variant bg-surface text-on-surface py-2.5 px-4 font-label text-label-md uppercase tracking-wider transition-colors duration-state-change ease-state-change hover:bg-surface-container">
+                  <span data-design-text-token="label-md">PRE-ORDER</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Card 7 -->
+            <article data-category="cakes" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="menu-card rounded-md bg-surface-container-lowest border border-outline-variant p-4 flex flex-col justify-between gap-4 h-full">
+              <div class="flex flex-col gap-3.5">
+                <div class="aspect-square w-full rounded-DEFAULT bg-surface-container overflow-hidden">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrAj178OLgteblzuO73TpIx9kWANw8Ow7SVOv9AapnWmbDN20kJEoCKFHG_PCGi0yTGwHGfaQFAP-k-g6CbM0vZdekHo3ntTSJDlcKQzQyiPYLiw4bXNu4EZm5zjTXFRJAdjurQv1Gbroq3Xzfg9_ne3zCbh7c4QDt3g-RydUvzkrFl2rmASG9jHPXpnJwmNQ6pPysNxSqzIyZPuvthC2D1oK_MV4UvhTz6hHN5gWQr0OFt_yGIURkL5gQ" alt="Caramelized Lemon Tart" class="w-full h-full object-cover" data-stitch-original-src="80f530967cdaed0c===../../images/menu_lemon_tart.jpg">
+                </div>
+                <header class="flex items-baseline justify-between gap-2">
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface text-balance">Caramelized Lemon Tart</h3>
+                  <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">$7.50</p>
+                </header>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Meyer lemon curd baked in crisp brown-butter shortcrust.</p>
+              </div>
+              <footer class="pt-1">
+                <button type="button" class="preorder-btn w-full rounded-full border border-outline-variant bg-surface text-on-surface py-2.5 px-4 font-label text-label-md uppercase tracking-wider transition-colors duration-state-change ease-state-change hover:bg-surface-container">
+                  <span data-design-text-token="label-md">PRE-ORDER</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Card 8 -->
+            <article data-category="cookies" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="menu-card rounded-md bg-surface-container-lowest border border-outline-variant p-4 flex flex-col justify-between gap-4 h-full">
+              <div class="flex flex-col gap-3.5">
+                <div class="aspect-square w-full rounded-DEFAULT bg-surface-container overflow-hidden">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrDPCJARpIqux5EhQtzzdQ_MUulpcAg0ASqJ_9StDjivIsx-oE580T0ZmyCG9jd_rT1VTq4TDvaD5QgMLKrw2InLFRxbQKgsNkgk7pXber3YY6z9KzS-A0ZosooDsTwy85wxph2j4HNC41QYa7mFbW41mON14r-he4SzRB9KrKNt-Yun4SVQkmyYQFHNvejRyW8198_ck-JBOF4MUlbHQt-WIDlql5U9uulqmSBSiPafXJa4846xz2U40KH2wHNfzFoxPA" alt="Brown Butter Sea Salt Cookie" class="w-full h-full object-cover" data-stitch-original-src="9696d2ee80be5dd3===../../images/menu_brown_butter_cookie.jpg">
+                </div>
+                <header class="flex items-baseline justify-between gap-2">
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Brown Butter Cookie</h3>
+                  <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">$4.25</p>
+                </header>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Nutty browned butter, 70% dark chocolate, Maldon salt.</p>
+              </div>
+              <footer class="pt-1">
+                <button type="button" class="preorder-btn w-full rounded-full border border-outline-variant bg-surface text-on-surface py-2.5 px-4 font-label text-label-md uppercase tracking-wider transition-colors duration-state-change ease-state-change hover:bg-surface-container">
+                  <span data-design-text-token="label-md">PRE-ORDER</span>
+                </button>
+              </footer>
+            </article>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Split Custom Cake Inquiry Section -->
+      <section id="custom-orders" class="w-full py-16 lg:py-section bg-surface-container">
+        <div class="max-w-7xl mx-auto px-6 lg:px-page-margin">
+          <div class="grid grid-cols-1 lg:grid-cols-12 rounded-xl overflow-hidden border border-outline-variant bg-surface-container-lowest">
+
+            <!-- Left column: Warm rustic photograph of a layered berry naked cake with serif overlay -->
+            <div class="lg:col-span-5 relative min-h-[420px] lg:min-h-[580px] bg-inverse-surface overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBTXNbgoRdqsXX8xDLjy2ZzWnhFLPhUCvu7gvNbQ1qNn4akWa-PrRtJyy1e3v38reGDn0nliBW1xl-kFSECyGbyb0VoSwsRZl9mFokm8nnSgr8Ze8z_KRGpLD1SMUSO8GmKenGsIvfVVyDFxV_UJqERJnwE3jdxiC4SykztLHGfbYV0heBh90lV8_b1RO9f91AqIrQvk-2jLLD_E1V-VzWJhVOZMcp1wMWRzLbMm7RzaxDHm94ZJNXI-M6A" alt="Layered berry naked cake with fresh blackberries and figs on a ceramic stand" class="w-full h-full object-cover" data-stitch-original-src="ec6210f3cf30bc3d===../../images/custom_berry_cake.jpg">
+              <div class="absolute inset-0 bg-gradient-to-t from-inverse-surface via-inverse-surface/40 to-transparent"></div>
+              <div class="absolute inset-x-0 bottom-0 p-8 lg:p-10 flex flex-col gap-3">
+                <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-inverse-on-surface text-balance">LET&#39;S BAKE SOMETHING MEMORABLE.</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-inverse-on-surface/90 max-w-prose text-pretty">Seasonal celebration cakes crafted with organic cream, cultured butter, and orchard fruit for weddings and intimate gatherings.</p>
+              </div>
+            </div>
+
+            <!-- Right column: Clean bordered inquiry form ("DREAM UP A CUSTOM CAKE") -->
+            <div class="lg:col-span-7 p-8 lg:p-12 flex flex-col justify-center gap-8">
+              <div class="flex flex-col gap-2">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-primary">CUSTOM CELEBRATIONS</span>
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">DREAM UP A CUSTOM CAKE</h3>
+              </div>
+
+              <form id="cake-inquiry-form" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <!-- Your Name -->
+                <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-on-surface-variant">Your Name</span>
+                  <input type="text" required placeholder="Clara Vance" class="w-full rounded-DEFAULT border border-outline-variant bg-surface px-4 py-3 font-body text-body-md text-on-surface placeholder:text-on-surface-variant/60 focus:border-primary focus:ring-1 focus:ring-primary">
+                </label>
+
+                <!-- WhatsApp / Phone -->
+                <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-on-surface-variant">WhatsApp / Phone</span>
+                  <input type="tel" required inputmode="tel" placeholder="(555) 234-8910" class="w-full rounded-DEFAULT border border-outline-variant bg-surface px-4 py-3 font-body text-body-md text-on-surface placeholder:text-on-surface-variant/60 focus:border-primary focus:ring-1 focus:ring-primary">
+                </label>
+
+                <!-- Pickup Date -->
+                <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-on-surface-variant">Pickup Date</span>
+                  <input type="date" required class="w-full rounded-DEFAULT border border-outline-variant bg-surface px-4 py-3 font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                </label>
+
+                <!-- Servings / Size -->
+                <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-on-surface-variant">Servings / Size</span>
+                  <select class="w-full rounded-DEFAULT border border-outline-variant bg-surface px-4 py-3 font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                    <option value="8-10">6&#34; Single Tier (8–10 guests)</option>
+                    <option value="16-20">8&#34; Classic Tier (16–20 guests)</option>
+                    <option value="30-40">Two-Tier Celebration (30–40 guests)</option>
+                  </select>
+                </label>
+
+                <!-- Flavor selector pills -->
+                <div class="md:col-span-2 flex flex-col gap-2">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-on-surface-variant">Flavor</span>
+                  <div id="flavor-pills" class="flex flex-wrap items-center gap-2.5">
+                    <button type="button" data-flavor="Vanilla" aria-pressed="true" class="flavor-pill inline-flex items-center justify-center rounded-full bg-primary text-on-primary px-4 py-2 font-label text-label-md transition-colors duration-state-change ease-state-change">
+                      <span data-design-text-token="label-md">Vanilla</span>
+                    </button>
+                    <button type="button" data-flavor="Chocolate" aria-pressed="false" class="flavor-pill inline-flex items-center justify-center rounded-full bg-transparent text-on-surface border border-outline-variant px-4 py-2 font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-surface-container">
+                      <span data-design-text-token="label-md">Chocolate</span>
+                    </button>
+                    <button type="button" data-flavor="Lemon Berry" aria-pressed="false" class="flavor-pill inline-flex items-center justify-center rounded-full bg-transparent text-on-surface border border-outline-variant px-4 py-2 font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-surface-container">
+                      <span data-design-text-token="label-md">Lemon Berry</span>
+                    </button>
+                    <button type="button" data-flavor="Pistachio" aria-pressed="false" class="flavor-pill inline-flex items-center justify-center rounded-full bg-transparent text-on-surface border border-outline-variant px-4 py-2 font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-surface-container">
+                      <span data-design-text-token="label-md">Pistachio</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Dietary Notes -->
+                <label data-component-id="input-field-wide" data-component-type="input-field" data-component-variant="text" class="md:col-span-2 flex flex-col gap-1.5">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-on-surface-variant">Dietary Notes</span>
+                  <input type="text" placeholder="Nut-free, low sugar, or floral finish preferences" class="w-full rounded-DEFAULT border border-outline-variant bg-surface px-4 py-3 font-body text-body-md text-on-surface placeholder:text-on-surface-variant/60 focus:border-primary focus:ring-1 focus:ring-primary">
+                </label>
+
+                <!-- Submit button -->
+                <div class="md:col-span-2 flex flex-wrap items-center justify-between gap-4 pt-2">
+                  <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center rounded-full bg-primary text-on-primary px-8 py-3.5 font-label text-label-lg uppercase tracking-wider transition-colors duration-state-change ease-state-change hover:bg-terracotta-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                    <span data-design-text-token="label-lg">SEND INQUIRY</span>
+                  </button>
+                  <p id="inquiry-feedback" data-design-text-token="body-sm" class="hidden font-body text-body-sm text-primary">Thank you — our pastry team will reply within 24 hours.</p>
+                </div>
+              </form>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 5. Footer -->
+    <footer id="visit" class="w-full bg-inverse-surface text-inverse-on-surface py-16">
+      <div class="max-w-7xl mx-auto px-6 lg:px-page-margin flex flex-col items-center text-center gap-8">
+        <div class="flex flex-col items-center gap-2">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-inverse-on-surface/75">VISIT THE BAKERY</span>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-inverse-on-surface">Wednesday – Sunday · 7:00 AM – 3:00 PM</p>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-inverse-on-surface/80">418 Linden Street, San Francisco, CA 94102</p>
+          <a href="#visit" data-design-text-token="label-md" class="mt-2 inline-flex items-center gap-1.5 font-label text-label-md uppercase tracking-widest text-inverse-on-surface underline underline-offset-4 hover:text-primary-container transition-colors duration-state-change ease-state-change">
+            <span>VIEW ON GOOGLE MAPS</span>
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_outward</span>
+          </a>
+        </div>
+
+        <div class="w-full border-t border-inverse-on-surface/15 pt-10 flex flex-col items-center gap-3">
+          <p data-design-text-token="display-lg" class="font-headline text-display-lg-mobile lg:text-display-lg tracking-widest text-inverse-on-surface/50 uppercase">BAKER&#39;S LOAF</p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-inverse-on-surface/60">© 2024 Baker&#39;s Loaf Artisan Bakery</p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const filterPills = document.querySelectorAll('.filter-pill');
+      const menuCards = document.querySelectorAll('.menu-card');
+
+      filterPills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+          const cat = pill.getAttribute('data-category');
+          filterPills.forEach((p) => {
+            const active = p === pill;
+            p.setAttribute('aria-selected', active ? 'true' : 'false');
+            p.classList.toggle('bg-primary', active);
+            p.classList.toggle('text-on-primary', active);
+            p.classList.toggle('hover:bg-terracotta-hover', active);
+            p.classList.toggle('bg-transparent', !active);
+            p.classList.toggle('text-on-surface', !active);
+            p.classList.toggle('border', !active);
+            p.classList.toggle('border-outline-variant', !active);
+            p.classList.toggle('hover:bg-surface-container', !active);
+          });
+
+          menuCards.forEach((card) => {
+            const cardCat = card.getAttribute('data-category');
+            const show = cat === 'all' || cardCat === cat;
+            card.classList.toggle('hidden', !show);
+          });
+        });
+      });
+
+      const flavorPills = document.querySelectorAll('.flavor-pill');
+      flavorPills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+          flavorPills.forEach((p) => {
+            const active = p === pill;
+            p.setAttribute('aria-pressed', active ? 'true' : 'false');
+            p.classList.toggle('bg-primary', active);
+            p.classList.toggle('text-on-primary', active);
+            p.classList.toggle('bg-transparent', !active);
+            p.classList.toggle('text-on-surface', !active);
+            p.classList.toggle('border', !active);
+            p.classList.toggle('border-outline-variant', !active);
+            p.classList.toggle('hover:bg-surface-container', !active);
+          });
+        });
+      });
+
+      let bagCount = 0;
+      const bagBadge = document.getElementById('bag-count');
+      document.querySelectorAll('.preorder-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          bagCount += 1;
+          bagBadge.textContent = String(bagCount);
+          bagBadge.classList.remove('hidden');
+          const label = btn.querySelector('span');
+          const orig = label.textContent;
+          label.textContent = 'ADDED TO BAG';
+          setTimeout(() => {
+            label.textContent = orig;
+          }, 1200);
+        });
+      });
+
+      const form = document.getElementById('cake-inquiry-form');
+      const feedback = document.getElementById('inquiry-feedback');
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        feedback.classList.remove('hidden');
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,6 @@
+{
+  "name": "Baker's Loaf — Artisan Sourdough Bakery",
+  "description": "Slow-fermented artisan sourdough breads, laminated pastries, and custom celebration cakes baked fresh daily in San Francisco.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,181 @@
+@import "tailwindcss";
+
+@theme {
+  /* Colors from Baker's Loaf Stitch design tokens */
+  --color-warm-cream: #FAF6F0;
+  --color-soft-oat: #F1EBE1;
+  --color-hairline-border: #E4DACB;
+  --color-deep-espresso: #2A1F1A;
+  --color-warm-taupe: #5E524B;
+  --color-baked-terracotta: #A4643B;
+  --color-terracotta-hover: #8B4F28;
+  --color-pure-white: #FFFFFF;
+
+  --color-primary: #A4643B;
+  --color-on-primary: #FFFFFF;
+  --color-primary-container: #FFEDE5;
+  --color-on-primary-container: #522300;
+
+  --color-surface: #FAF6F0;
+  --color-surface-container-lowest: #FFFFFF;
+  --color-surface-container-low: #F4F0EA;
+  --color-surface-container: #F1EBE1;
+  --color-surface-container-high: #E6E2DC;
+
+  --color-on-surface: #2A1F1A;
+  --color-on-surface-variant: #5E524B;
+  --color-outline: #5E524B;
+  --color-outline-variant: #E4DACB;
+  --color-inverse-surface: #2A1F1A;
+  --color-inverse-on-surface: #FAF6F0;
+
+  /* Typography */
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-headline: "Cormorant Garamond", Georgia, serif;
+  --font-title: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-body: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-label: "Plus Jakarta Sans", system-ui, sans-serif;
+
+  /* Type scale */
+  --text-display-lg: 4rem;
+  --text-display-lg--line-height: 4.375rem;
+  --text-display-lg--letter-spacing: -0.0625rem;
+
+  --text-display-lg-mobile: 2.25rem;
+  --text-display-lg-mobile--line-height: 2.625rem;
+  --text-display-lg-mobile--letter-spacing: -0.03125rem;
+
+  --text-headline-lg: 2.75rem;
+  --text-headline-lg--line-height: 3.125rem;
+  --text-headline-lg--letter-spacing: -0.03125rem;
+
+  --text-headline-lg-mobile: 1.875rem;
+  --text-headline-lg-mobile--line-height: 2.25rem;
+  --text-headline-lg-mobile--letter-spacing: -0.015625rem;
+
+  --text-headline-md: 2rem;
+  --text-headline-md--line-height: 2.375rem;
+  --text-headline-md--letter-spacing: -0.015625rem;
+
+  --text-headline-sm: 1.5rem;
+  --text-headline-sm--line-height: 1.875rem;
+
+  --text-title-lg: 1.125rem;
+  --text-title-lg--line-height: 1.625rem;
+
+  --text-title-md: 1rem;
+  --text-title-md--line-height: 1.5rem;
+
+  --text-body-lg: 1.0625rem;
+  --text-body-lg--line-height: 1.75rem;
+
+  --text-body-md: 0.9375rem;
+  --text-body-md--line-height: 1.375rem;
+
+  --text-body-sm: 0.8125rem;
+  --text-body-sm--line-height: 1.25rem;
+
+  --text-label-lg: 0.8125rem;
+  --text-label-lg--line-height: 1.125rem;
+  --text-label-lg--letter-spacing: 0.075rem;
+
+  --text-label-md: 0.75rem;
+  --text-label-md--line-height: 1rem;
+  --text-label-md--letter-spacing: 0.09375rem;
+
+  --text-label-sm: 0.75rem;
+  --text-label-sm--line-height: 0.875rem;
+  --text-label-sm--letter-spacing: 0.1rem;
+
+  /* Spacing */
+  --spacing-section: 6rem;
+  --spacing-page-margin: 3rem;
+
+  /* Radius */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+
+  /* Motion */
+  --ease-state-change: ease-out;
+  --ease-surface-enter: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@layer base {
+  html {
+    background-color: var(--color-surface);
+    color: var(--color-on-surface);
+  }
+
+  button,
+  a {
+    cursor: pointer;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Custom subtle date input styling for warm bakery palette */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  opacity: 0.65;
+  transition: opacity 150ms ease-out;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator:hover {
+  opacity: 1;
+}
+
+@keyframes drawer-slide-in {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes overlay-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modal-pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-drawer-in {
+  animation: drawer-slide-in 260ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-overlay-in {
+  animation: overlay-fade-in 200ms ease-out forwards;
+}
+
+.animate-modal-in {
+  animation: modal-pop-in 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
