@@ -5,11 +5,16 @@ import { HeroSection } from './components/HeroSection';
 import { MenuSection } from './components/MenuSection';
 import { CustomCakeSection } from './components/CustomCakeSection';
 import { Footer } from './components/Footer';
-import { BagDrawer, type BagLineItem, type ConfirmedOrder } from './components/BagDrawer';
+import { BagDrawer } from './components/BagDrawer';
 import { ProductModal } from './components/ProductModal';
+import { CheckoutPage } from './components/CheckoutPage';
+import { InvoicePage } from './components/InvoicePage';
+import type { BagLineItem, InvoiceRecord } from './types/billing';
+
+type ActiveView = 'storefront' | 'checkout' | 'invoice';
 
 const BAG_STORAGE_KEY = 'bakers-loaf-pickup-bag';
-const LAST_ORDER_STORAGE_KEY = 'bakers-loaf-last-order';
+const INVOICES_STORAGE_KEY = 'bakers-loaf-invoices';
 
 function loadInitialBag(): BagLineItem[] {
   try {
@@ -28,13 +33,50 @@ function loadInitialBag(): BagLineItem[] {
   }
 }
 
+function loadInitialInvoices(): InvoiceRecord[] {
+  try {
+    const raw = localStorage.getItem(INVOICES_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? (parsed as InvoiceRecord[]) : [];
+  } catch {
+    return [];
+  }
+}
+
+function parseHashView(invoices: InvoiceRecord[]): {
+  view: ActiveView;
+  invoice: InvoiceRecord | null;
+} {
+  const hash = window.location.hash;
+  if (hash === '#checkout') {
+    return { view: 'checkout', invoice: null };
+  }
+  if (hash.startsWith('#invoice/')) {
+    const invoiceNo = decodeURIComponent(hash.replace('#invoice/', ''));
+    const match = invoices.find((entry) => entry.invoiceNumber === invoiceNo);
+    if (match) {
+      return { view: 'invoice', invoice: match };
+    }
+  }
+  return { view: 'storefront', invoice: null };
+}
+
 export default function App() {
   const [activeCategory, setActiveCategory] = useState<CategoryId>('all');
   const [bagItems, setBagItems] = useState<BagLineItem[]>(loadInitialBag);
+  const [invoices, setInvoices] = useState<InvoiceRecord[]>(loadInitialInvoices);
+  const [activeView, setActiveView] = useState<ActiveView>(() => {
+    const savedInvoices = loadInitialInvoices();
+    return parseHashView(savedInvoices).view;
+  });
+  const [activeInvoice, setActiveInvoice] = useState<InvoiceRecord | null>(() => {
+    const savedInvoices = loadInitialInvoices();
+    return parseHashView(savedInvoices).invoice;
+  });
   const [isBagOpen, setIsBagOpen] = useState(false);
   const [selectedItem, setSelectedItem] = useState<BakeryItem | null>(null);
   const [recentlyAddedId, setRecentlyAddedId] = useState<string | null>(null);
-  const [lastOrder, setLastOrder] = useState<ConfirmedOrder | null>(null);
   const addedTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
@@ -50,6 +92,24 @@ export default function App() {
   }, [bagItems]);
 
   useEffect(() => {
+    try {
+      localStorage.setItem(INVOICES_STORAGE_KEY, JSON.stringify(invoices.slice(0, 20)));
+    } catch {
+      // Ignore storage errors gracefully
+    }
+  }, [invoices]);
+
+  useEffect(() => {
+    const handleHashChange = () => {
+      const next = parseHashView(invoices);
+      setActiveView(next.view);
+      setActiveInvoice(next.invoice);
+    };
+    window.addEventListener('hashchange', handleHashChange);
+    return () => window.removeEventListener('hashchange', handleHashChange);
+  }, [invoices]);
+
+  useEffect(() => {
     return () => {
       if (addedTimerRef.current !== null) {
         window.clearTimeout(addedTimerRef.current);
@@ -57,10 +117,28 @@ export default function App() {
     };
   }, []);
 
+  const navigateTo = (view: ActiveView, invoice?: InvoiceRecord) => {
+    if (view === 'checkout') {
+      window.location.hash = '#checkout';
+      setActiveView('checkout');
+      setActiveInvoice(null);
+      window.scrollTo({ top: 0 });
+    } else if (view === 'invoice' && invoice) {
+      window.location.hash = `#invoice/${encodeURIComponent(invoice.invoiceNumber)}`;
+      setActiveInvoice(invoice);
+      setActiveView('invoice');
+      window.scrollTo({ top: 0 });
+    } else {
+      window.location.hash = '';
+      setActiveView('storefront');
+      setActiveInvoice(null);
+      window.scrollTo({ top: 0 });
+    }
+  };
+
   const bagCount = bagItems.reduce((sum, entry) => sum + entry.quantity, 0);
 
   const handleAddToBag = (item: BakeryItem, quantity = 1) => {
-    setLastOrder(null);
     setBagItems((prev) => {
       const existing = prev.find((entry) => entry.item.id === item.id);
       if (existing) {
@@ -96,14 +174,20 @@ export default function App() {
     setBagItems((prev) => prev.filter((entry) => entry.item.id !== itemId));
   };
 
-  const handleConfirmOrder = (order: ConfirmedOrder) => {
-    setLastOrder(order);
+  const handleProceedToCheckout = () => {
+    setIsBagOpen(false);
+    navigateTo('checkout');
+  };
+
+  const handleCompleteOrder = (invoice: InvoiceRecord) => {
+    setInvoices((prev) => [invoice, ...prev]);
     setBagItems([]);
-    try {
-      localStorage.setItem(LAST_ORDER_STORAGE_KEY, JSON.stringify(order));
-    } catch {
-      // Ignore storage errors gracefully
-    }
+    navigateTo('invoice', invoice);
+  };
+
+  const handleViewInvoice = (invoice: InvoiceRecord) => {
+    setIsBagOpen(false);
+    navigateTo('invoice', invoice);
   };
 
   const handleNavigateCategory = (category: CategoryId) => {
@@ -118,6 +202,29 @@ export default function App() {
   const scrollToCustomOrders = () => {
     document.getElementById('custom-orders')?.scrollIntoView({ behavior: 'smooth' });
   };
+
+  if (activeView === 'checkout') {
+    return (
+      <CheckoutPage
+        items={bagItems}
+        onBack={() => navigateTo('storefront')}
+        onUpdateQuantity={handleUpdateQuantity}
+        onRemoveItem={handleRemoveItem}
+        onCompleteOrder={handleCompleteOrder}
+      />
+    );
+  }
+
+  if (activeView === 'invoice' && activeInvoice) {
+    return (
+      <InvoicePage
+        invoice={activeInvoice}
+        allInvoices={invoices}
+        onSelectInvoice={(inv) => navigateTo('invoice', inv)}
+        onBackToBakery={() => navigateTo('storefront')}
+      />
+    );
+  }
 
   return (
     <div className="min-h-screen flex flex-col bg-surface text-on-surface">
@@ -153,12 +260,12 @@ export default function App() {
       <BagDrawer
         isOpen={isBagOpen}
         items={bagItems}
-        lastOrder={lastOrder}
+        invoices={invoices}
         onClose={() => setIsBagOpen(false)}
         onUpdateQuantity={handleUpdateQuantity}
         onRemoveItem={handleRemoveItem}
-        onConfirmOrder={handleConfirmOrder}
-        onClearLastOrder={() => setLastOrder(null)}
+        onProceedToCheckout={handleProceedToCheckout}
+        onViewInvoice={handleViewInvoice}
       />
     </div>
   );

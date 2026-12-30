@@ -179,3 +179,21 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
 .animate-modal-in {
   animation: modal-pop-in 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
+
+@media print {
+  body {
+    background: #ffffff !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .invoice-sheet {
+    border: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+  }
+}
