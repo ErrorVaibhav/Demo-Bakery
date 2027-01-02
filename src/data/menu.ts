@@ -1,3 +1,15 @@
+import heroSourdoughLoavesImg from '../assets/images/hero_sourdough_loaves_1798632745245.jpg';
+import heroButtercreamCakeImg from '../assets/images/hero_buttercream_cake_1798632746568.jpg';
+import customBerryCakeImg from '../assets/images/custom_berry_cake_1798632745359.jpg';
+import menuSourdoughLoafImg from '../assets/images/menu_sourdough_loaf_1798881845468.jpg';
+import menuAlmondCroissantImg from '../assets/images/menu_almond_croissant_1798632745225.jpg';
+import menuOliveFocacciaImg from '../assets/images/menu_olive_focaccia_1798632746202.jpg';
+import menuPistachioBunImg from '../assets/images/menu_pistachio_bun_1798881844458.jpg';
+import menuCountryRyeImg from '../assets/images/menu_country_rye_1798881845300.jpg';
+import menuFigDanishImg from '../assets/images/menu_fig_danish_1798881845604.jpg';
+import menuLemonTartImg from '../assets/images/menu_lemon_tart_1798632746902.jpg';
+import menuBrownButterCookieImg from '../assets/images/menu_brown_butter_cookie_1798881845534.jpg';
+
 export type CategoryId = 'all' | 'loaves' | 'viennoiserie' | 'cakes' | 'cookies';
 
 export interface BakeryItem {
@@ -24,15 +36,15 @@ export interface CategoryOption {
 
 export const HERO_MEDIA = {
   sourdoughLoaves: {
-    url: '/src/assets/images/hero_sourdough_loaves_1798632745245.jpg',
+    url: heroSourdoughLoavesImg,
     alt: 'Two golden artisan sourdough loaves resting on warm natural linen in morning sunlight',
   },
   buttercreamCake: {
-    url: '/src/assets/images/hero_buttercream_cake_1798632746568.jpg',
+    url: heroButtercreamCakeImg,
     alt: 'White textured buttercream cake with dried botanicals on a ceramic pedestal alongside a flaky croissant in morning light',
   },
   customBerryCake: {
-    url: '/src/assets/images/custom_berry_cake_1798632745359.jpg',
+    url: customBerryCakeImg,
     alt: 'Layered berry naked cake with fresh blackberries and figs on a ceramic stand',
   },
 } as const;
@@ -59,7 +71,7 @@ export const MENU_ITEMS: BakeryItem[] = [
     fermentation: '36-hour cold retard',
     ingredients: 'Stone-milled bread flour, whole grain red fife, filtered water, sea salt, wild sourdough levain.',
     allergens: 'Wheat',
-    imageUrl: '/src/assets/images/menu_sourdough_loaf_1798881845468.jpg',
+    imageUrl: menuSourdoughLoafImg,
     imageAlt: 'Artisan Sourdough Loaf',
     badge: 'House Signature',
   },
@@ -76,7 +88,7 @@ export const MENU_ITEMS: BakeryItem[] = [
     fermentation: '3-day lamination',
     ingredients: 'Unbleached pastry flour, grass-fed cultured butter, almond flour, organic eggs, cane sugar, orange blossom water.',
     allergens: 'Wheat, dairy, eggs, tree nuts (almonds)',
-    imageUrl: '/src/assets/images/menu_almond_croissant_1798632745225.jpg',
+    imageUrl: menuAlmondCroissantImg,
     imageAlt: 'Almond Croissant',
   },
   {
@@ -92,7 +104,7 @@ export const MENU_ITEMS: BakeryItem[] = [
     fermentation: '28-hour bulk & pan proof',
     ingredients: 'Bread flour, extra-virgin olive oil, Castelvetrano olives, fresh rosemary, Maldon sea salt, sourdough levain.',
     allergens: 'Wheat',
-    imageUrl: '/src/assets/images/menu_olive_focaccia_1798632746202.jpg',
+    imageUrl: menuOliveFocacciaImg,
     imageAlt: 'Olive & Rosemary Focaccia',
   },
   {
@@ -108,7 +120,7 @@ export const MENU_ITEMS: BakeryItem[] = [
     fermentation: '18-hour cold brioche proof',
     ingredients: 'Organic milk, wheat flour, cultured butter, roasted pistachios, green cardamom, pearl sugar, vanilla bean.',
     allergens: 'Wheat, dairy, eggs, tree nuts (pistachios)',
-    imageUrl: '/src/assets/images/menu_pistachio_bun_1798881844458.jpg',
+    imageUrl: menuPistachioBunImg,
     imageAlt: 'Pistachio Cardamom Bun',
   },
   {
@@ -124,7 +136,7 @@ export const MENU_ITEMS: BakeryItem[] = [
     fermentation: '24-hour rye levain fermentation',
     ingredients: 'Whole grain dark rye, heritage wheat flour, toasted sesame seeds, golden flax, sunflower seeds, sea salt.',
     allergens: 'Wheat, rye, sesame',
-    imageUrl: '/src/assets/images/menu_country_rye_1798881845300.jpg',
+    imageUrl: menuCountryRyeImg,
     imageAlt: 'Country Seeded Rye',
   },
   {
@@ -140,7 +152,7 @@ export const MENU_ITEMS: BakeryItem[] = [
     fermentation: '3-day lamination',
     ingredients: 'Cultured butter, wheat flour, mascarpone cheese, fresh Black Mission figs, wildflower honey, thyme.',
     allergens: 'Wheat, dairy, eggs',
-    imageUrl: '/src/assets/images/menu_fig_danish_1798881845604.jpg',
+    imageUrl: menuFigDanishImg,
     imageAlt: 'Honey Fig Danish',
     badge: 'Seasonal',
   },
@@ -157,7 +169,7 @@ export const MENU_ITEMS: BakeryItem[] = [
     fermentation: 'Chilled custard set overnight',
     ingredients: 'Fresh Meyer lemon juice and zest, organic egg yolks, cultured butter, cane sugar, pastry flour, vanilla.',
     allergens: 'Wheat, dairy, eggs',
-    imageUrl: '/src/assets/images/menu_lemon_tart_1798632746902.jpg',
+    imageUrl: menuLemonTartImg,
     imageAlt: 'Caramelized Lemon Tart',
   },
   {
@@ -173,7 +185,7 @@ export const MENU_ITEMS: BakeryItem[] = [
     fermentation: '48-hour dough rest',
     ingredients: 'Browned cultured butter, 70% dark chocolate feves, dark muscovado sugar, pastry flour, organic egg, Maldon salt.',
     allergens: 'Wheat, dairy, eggs, soy',
-    imageUrl: '/src/assets/images/menu_brown_butter_cookie_1798881845534.jpg',
+    imageUrl: menuBrownButterCookieImg,
     imageAlt: 'Brown Butter Sea Salt Cookie',
   },
 ];
